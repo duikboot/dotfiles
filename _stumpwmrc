@@ -155,24 +155,15 @@
 (defvar *alacritty-theme* "light")
 
 (defun toggle-alacritty-theme-function ()
-  (let* ((theme (if
-                 (string= *alacritty-theme* "light")
-                 "light"
-                 "dark"))
-         (new-theme (if
-                     (string= theme "light")
-                     "dark"
-                     "light"))
-         (command (concatenate 'string
-                     "sed -i 's/"
-                     theme
-                     "/"
-                     new-theme
-                     "/g'"
-                     " "
-                     *alacritty-config*)))
-    (log:info command)
-    (run-shell-command command)
+  (let ((new-theme (if
+                       (string= *alacritty-theme* "light")
+                       "dark"
+                       "light")))
+    (run-shell-command
+      (format nil "sed -i 's/~A/~A/g' ~A"
+                       *alacritty-theme*
+                       new-theme
+                       *alacritty-config*))
     (setf *alacritty-theme* new-theme)))
 
 (defcommand toggle-alacritty-theme () ()
@@ -285,11 +276,6 @@
   (declare (ignore icon))
   (message "[~A] ~A~%~A" app summary body))
 
-(defvar *entry-paths*
-  '(#P"/usr/share/applications"
-    #P"~/.local/share/applications"))
-
-
 (setf *input-history-ignore-duplicates* t)
 
 
@@ -380,8 +366,6 @@
 
 (define-key *top-map* (kbd "M-0") "toggle-full-layout")
 
-(run-shell-command "hostname" t)
-
 (defun get-datetime-string ()
   (string-trim '(#\Space #\Tab #\Newline) (run-shell-command "date +%F-%H%M%S" t)))
 
@@ -418,12 +402,6 @@
 (defcommand bookmark-page (tags)((:string "Tags: "))
   (window-send-string "yy")
   (start-with-delay 1 (bookmarkpage-in-cl-duikboot tags)))
-
-(defcommand timestamp-screenshot () ()
-  (let ((filename (format nil "~A/screenshots/~d.png" *home-dir* (get-datetime-string))))
-    (screenshot:screenshot filename)
-    (message "Screenshot ~A saved" filename)))
-
 
 ;;; run shell commands
 
@@ -536,8 +514,8 @@
 
 (define-key *top-map* (kbd "M-TAB") "next")
 
-(stumpwm:define-key stumpwm:*top-map* (stumpwm:kbd "M-RET") "exec gnome-terminal")
-(stumpwm:define-key stumpwm:*top-map* (stumpwm:kbd "M-RET") "exec xfce4-terminal")
+; (stumpwm:define-key stumpwm:*top-map* (stumpwm:kbd "M-RET") "exec gnome-terminal")
+; (stumpwm:define-key stumpwm:*top-map* (stumpwm:kbd "M-RET") "exec xfce4-terminal")
 (stumpwm:define-key stumpwm:*top-map* (stumpwm:kbd "M-RET") "exec alacritty")
 ; (stumpwm:define-key stumpwm:*top-map* (stumpwm:kbd "M-RET") "exec kitty")
 ; (stumpwm::run-shell-command "stalonetray")
