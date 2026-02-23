@@ -61,9 +61,9 @@ return {
             sources = {
                 default = {
                     "path",
-                    "avante",
-                    "copilot",
+                    -- "avante",
                     "vlime",
+                    "copilot",
                     "lsp",
                     "snippets",
                     "buffer",
