@@ -83,29 +83,8 @@ require("lazy").setup({
     -- "https://github.com/nvim-treesitter/nvim-treesitter-refactor",
     -- "https://github.com/andymass/vim-matchup",
 
-    --  -- CMP
-    -- -- "https://github.com/hrsh7th/nvim-cmp",
-    -- {
-    --   "iguanacucumber/magazine.nvim",
-    --   name = "nvim-cmp", -- Otherwise highlighting gets messed up
-    -- },
-    -- "https://github.com/hrsh7th/cmp-nvim-lsp",
-    -- "https://github.com/hrsh7th/cmp-buffer",
-    -- "https://github.com/hrsh7th/cmp-nvim-lua",
-    -- "https://github.com/hrsh7th/cmp-cmdline",
-    -- "https://github.com/hrsh7th/cmp-vsnip",
-    -- "https://github.com/hrsh7th/vim-vsnip",
-    -- "https://github.com/rafamadriz/friendly-snippets",
-    -- "https://github.com/hrsh7th/cmp-nvim-lsp-signature-help",
-    -- "https://github.com/hrsh7th/cmp-path",
-    -- "https://github.com/octaltree/cmp-look",
-    -- "https://github.com/ray-x/cmp-treesitter",
-    -- Use your favorite package manager to install, for example in lazy.nvim
-    --  Optionally, you can also install nvim-telescope/telescope.nvim to use some search functionality.
-
     -- Vcs
     "https://github.com/tpope/vim-fugitive",
-    "https://github.com/lewis6991/gitsigns.nvim",
     "https://github.com/sindrets/diffview.nvim",
     "https://github.com/polarmutex/git-worktree.nvim",
 
@@ -113,33 +92,11 @@ require("lazy").setup({
     {
         "https://github.com/williamboman/mason.nvim",
     },
-    -- "https://github.com/williamboman/mason-lspconfig.nvim",
-    -- {
-    --     "jay-babu/mason-null-ls.nvim",
-    --     event = { "BufReadPre", "BufNewFile" },
-    --     config = function()
-    --       require("plugins.null_ls") -- require your null-ls config here (example below)
-    --     end,
-    -- },
     "https://github.com/neovim/nvim-lspconfig",
     -- "https://github.com/onsails/lspkind-nvim",
     -- "https://github.com/folke/lsp-colors.nvim",
     -- "https://github.com/jose-elias-alvarez/null-ls.nvim",
     "https://github.com/nvimtools/none-ls.nvim",
-    -- "https://github.com/nvimdev/lspsaga.nvim",
-    -- 'https://github.com/stevanmilic/nvim-lspimport',
-    -- {"https://github.com/VidocqH/lsp-lens.nvim",
-    --     config = function()
-    --         require("lsp-lens").setup()
-    --     end
-    -- },
-    -- {
-    --   "https://github.com/zeioth/garbage-day.nvim",
-    --   event = "VeryLazy",
-    --   opts = {
-    --     -- your options here
-    --   }
-    -- },
     {
         'https://github.com/onsails/diaglist.nvim',
         config = function()
@@ -150,20 +107,6 @@ require("lazy").setup({
 
     -- Navigation
 
-    -- {
-    --     "folke/flash.nvim",
-    --     event = "VeryLazy",
-    --     -- @type Flash.Config
-    --     opts = {},
-    --     -- stylua: ignore
-    --     keys = {
-    --         { "s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash" },
-    --         { "S", mode = { "n", "x", "o" }, function() require("flash").treesitter() end, desc = "Flash Treesitter" },
-    --         { "r", mode = "o", function() require("flash").remote() end, desc = "Remote Flash" },
-    --         { "R", mode = { "o", "x" }, function() require("flash").treesitter_search() end, desc = "Treesitter Search" },
-    --         { "<c-s>", mode = { "c" }, function() require("flash").toggle() end, desc = "Toggle Flash Search" },
-    --     },
-    -- },
     "https://github.com/pechorin/any-jump.vim",
     "https://github.com/christoomey/vim-tmux-navigator",
 
