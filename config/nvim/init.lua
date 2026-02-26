@@ -1,3 +1,6 @@
+-- =============================================================================
+-- SECTION: Lazy.nvim Setup
+-- =============================================================================
 local vim = vim
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
@@ -10,11 +13,17 @@ if not vim.loop.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+-- =============================================================================
+-- SECTION: Leader Keys
+-- =============================================================================
 vim.g.mapleader = " " -- Make sure to set `mapleader` before lazy so your mappings are correct
 vim.g.maplocalleader = "\\"
 
 vim.cmd([[cnoremap <expr> %% getcmdtype() == ':' ? expand('%:h').'/' : '%%']])
 
+-- =============================================================================
+-- SECTION: Core Configuration
+-- =============================================================================
 require("duikboot.options")
 
 local lua_init_file = vim.fn.stdpath("config") .. "/lua/duikboot.lua"
@@ -27,10 +36,15 @@ if vim.loop.fs_stat(lua_init_file) then
     end)
 end
 
-
+-- =============================================================================
+-- SECTION: Plugin Manager
+-- =============================================================================
 require("lazy").setup({
     change_detection = { enabled = false },
     spec = {
+        -- =============================================================================
+        -- SECTION: Colorschemes
+        -- =============================================================================
         {"https://github.com/folke/tokyonight.nvim",
             lazy = false,        -- make sure we load this during startup if it is your main colorscheme
             priority = 1000,     -- make sure to load this before all the other start plugins
@@ -76,6 +90,9 @@ require("lazy").setup({
         -- lazy = true,
     },
 
+    -- =============================================================================
+    -- SECTION: Version Control
+    -- =============================================================================
     -- Treesitter
     -- "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
     -- "https://github.com/nvim-treesitter/nvim-treesitter-context",
@@ -88,7 +105,9 @@ require("lazy").setup({
     "https://github.com/sindrets/diffview.nvim",
     "https://github.com/polarmutex/git-worktree.nvim",
 
-    -- LSP
+    -- =============================================================================
+    -- SECTION: LSP
+    -- =============================================================================
     {
         "https://github.com/williamboman/mason.nvim",
     },
@@ -105,7 +124,9 @@ require("lazy").setup({
         lazy = true
     },
 
-    -- Navigation
+    -- =============================================================================
+    -- SECTION: Navigation
+    -- =============================================================================
 
     "https://github.com/pechorin/any-jump.vim",
     "https://github.com/christoomey/vim-tmux-navigator",
@@ -121,6 +142,9 @@ require("lazy").setup({
     'https://github.com/machakann/vim-swap',
     "https://github.com/romainl/vim-qf",
 
+    -- =============================================================================
+    -- SECTION: Fuzzy Finder
+    -- =============================================================================
     -- FZF
     { "https://github.com/junegunn/fzf", build = "./install --all" },
     "https://github.com/junegunn/fzf.vim",
@@ -142,6 +166,9 @@ require("lazy").setup({
     end
   },
 
+    -- =============================================================================
+    -- SECTION: Debugging
+    -- =============================================================================
     -- dap
     "https://github.com/mfussenegger/nvim-dap",
     { "https://github.com/rcarriga/nvim-dap-ui", dependencies = {"nvim-neotest/nvim-nio"} },
@@ -153,6 +180,9 @@ require("lazy").setup({
     --     event = "VeryLazy",
     --     config = function() require("Comment").setup() end
     -- },
+    -- =============================================================================
+    -- SECTION: Lisp
+    -- =============================================================================
     -- Lisp
     --  use { 'https://github.com/monkoose/parsley' }
     -- use 'https://github.com/monkoose/nvlime'
@@ -173,6 +203,9 @@ require("lazy").setup({
         config = true
     },
 
+    -- =============================================================================
+    -- SECTION: Notes / Knowledge Management
+    -- =============================================================================
     -- Telekasten
     'https://github.com/renerocksai/telekasten.nvim',
     'https://github.com/renerocksai/calendar-vim',
@@ -210,5 +243,7 @@ require("lazy").setup({
     { import = "config.plugins" },
 }})
 
-
+-- =============================================================================
+-- SECTION: Load Core Configuration
+-- =============================================================================
 require("duikboot")
