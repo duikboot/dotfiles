@@ -26,7 +26,6 @@ vim.diagnostic.config({
     update_in_insert = false,
 })
 
-require("nvim-web-devicons").setup()
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 
 vim.api.nvim_create_autocmd("LspAttach", {

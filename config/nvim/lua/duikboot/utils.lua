@@ -8,6 +8,7 @@ function _G.copy_module_path()
     path = string.gsub(path, string.format("%%.%s", filetype), "")
 
     vim.cmd('let @+="' .. path .. '""')
+    print("copied " .. path .. " to clipboard")
 end
 
 function _G.echo_filename()

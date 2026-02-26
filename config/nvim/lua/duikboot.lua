@@ -2,7 +2,7 @@ local modules = {
     -- "plugins.treesitter",
     -- "plugins.treesitter_context",
     "plugins.null_ls",
-    "plugins.gitsigns",
+    -- "plugins.gitsigns",
     "plugins.vlime",
     "plugins.neoterm",
     -- "plugins.trouble",

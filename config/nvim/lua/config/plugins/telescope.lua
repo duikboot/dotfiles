@@ -153,7 +153,7 @@ return {
         "https://github.com/camgraff/telescope-tmux.nvim",
         config = function() require('telescope').load_extension('tmux') end,
         keys = {
-            { "<leader>ts", ":Telescope tmux sessions<cr>",      { noremap = true } },
+            { "<leader>tm", ":Telescope tmux sessions<cr>",      { noremap = true } },
             { "<leader>tw", ":Telescope tmux windows<cr>",       { noremap = true } },
             { "<leader>tc", ":Telescope tmux pane_contents<cr>", { noremap = true } },
         }
