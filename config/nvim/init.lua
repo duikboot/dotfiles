@@ -50,21 +50,16 @@ require("lazy").setup({
             lazy = false,    -- make sure we load this during startup if it is your main colorscheme
             priority = 1000, -- make sure to load this before all the other start plugins
             -- transparent = true,
-            config = function()
-                --     -- load the colorscheme here
-                vim.cmd([[set background=light]])
-                vim.cmd([[colorscheme tokyonight]])
-            end
+            -- config = function()
+            --     --     -- load the colorscheme here
+            --     vim.cmd([[set background=light]])
+            --     vim.cmd([[colorscheme tokyonight]])
+            -- end
         },
         {
             'adibhanna/yukinord.nvim',
             lazy = false,
             priority = 1000,
-            -- config = function()
-            --     --     -- load the colorscheme here
-            --     vim.cmd([[set background=dark]])
-            --     vim.cmd([[colorscheme yukinord]])
-            -- end
         },
         {
             "mrpbennett/boo-berry.nvim",
