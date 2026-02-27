@@ -1,5 +1,5 @@
 return {
-    "Owen-Dechow/videre.nvim",
+    "https://github.com/Owen-Dechow/videre.nvim",
     cmd = "Videre",
     dependencies = {
         "Owen-Dechow/graph_view_yaml_parser", -- Optional: add YAML support
