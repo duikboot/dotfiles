@@ -156,8 +156,8 @@
 
 (defun toggle-alacritty-theme-function ()
   (let ((new-theme (if (string= *alacritty-theme* "light") "dark" "light")))
-    (run-shell-command (format nil "sed -i 's/~A/~A/g' ~A")
-                       *alacritty-theme* new-theme *alacritty-config*)
+    (run-shell-command (format nil "sed -i 's/~A/~A/g' ~A"
+                         *alacritty-theme* new-theme *alacritty-config*))
     (setf *alacritty-theme* new-theme)))
 
 (defcommand toggle-alacritty-theme () ()
@@ -637,7 +637,8 @@
 
 (define-frame-preference "browser"
   ;; frame raise lock (lock AND raise == jumpto)
-  (0 nil   t :title "Firefox"))
+  (0 nil   t :title "Firefox")
+  (0 nil   t :title "librewolf"))
 
 (define-frame-preference "code"
   ;; frame raise lock (lock AND raise == jumpto)
@@ -759,7 +760,8 @@ will scroll through windows in the current group."
     (create-background-battery-thread)
     (notify:notify-server-on)
     (run-shell-command "firefox")
-    (run-shell-command "slack")
+    (run-shell-command "librewolf")
+    ; (run-shell-command "slack")
     (run-shell-command "1password")
     ; (run-shell-command "alacritty --title tmux --command mux")
     (run-shell-command "alacritty --title tmux --command mux")))

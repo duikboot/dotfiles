@@ -62,7 +62,7 @@ require("lazy").setup({
             priority = 1000,
         },
         {
-            "mrpbennett/boo-berry.nvim",
+            "https://github.com/mrpbennett/boo-berry.nvim",
             lazy = false,
             priority = 1000,
             config = function()
