@@ -1,20 +1,8 @@
 local vim = vim
 
--- local current_treesitter_context = function()
---   local f = require'nvim-treesitter'.statusline({
---     indicator_size = 300,
---     type_patterns = {"class", "function", "method"}
---   })
---   local fun_name = string.format("%s", f) -- convert to string, it may be a empty ts node
---   if fun_name == "vim.NIL" then
---     return " "
---   end
---   return " " .. fun_name
--- end
---
 local function branchname()
     local branch = vim.fn.FugitiveHead()
-    branch = branch:gsub("feature/EMO.", "")
+    branch = branch:gsub("feature/HELLO.", "")
     if branch and #branch > 0 then
         branch = ' ' .. branch
     end
@@ -23,19 +11,6 @@ local function branchname()
     end
     return branch
 end
---
--- local config = {
---     sections = {
---         lualine_b = {
---             branchname,
---             -- current_treesitter_context,
---         },
---         lualine_c = {
---             {'filename'},
---             -- current_treesitter_context,
---         },
---     },
--- }
 
 return {
     "https://github.com/hoob3rt/lualine.nvim",

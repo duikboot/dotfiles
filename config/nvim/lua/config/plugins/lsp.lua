@@ -111,6 +111,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
             client.server_capabilities.referencesProvider = false
             client.server_capabilities.definitionProvider = false
         end
+        if client.name == "basedpyright" then
+            client.server_capabilities.hoverProvider = false
+        end
     end,
 })
 

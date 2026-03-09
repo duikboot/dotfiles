@@ -28,6 +28,7 @@ option.pumheight = 20
 vim.cmd [[ hi ColorColumn ctermbg=lightgrey guibg=lightgrey ]]
 option.colorcolumn = "79"
 option.winbar = "%f%m"
+option.winborder = "rounded"
 
 -- =============================================================================
 -- UI - Line Numbers

@@ -65,12 +65,20 @@ require("lazy").setup({
             "https://github.com/mrpbennett/boo-berry.nvim",
             lazy = false,
             priority = 1000,
-            config = function()
-                require("boo-berry").setup({})
-                vim.cmd([[colorscheme boo-berry]])
-            end,
+            -- config = function()
+            --     require("boo-berry").setup({})
+            --     vim.cmd([[colorscheme boo-berry]])
+            -- end,
         },
-
+        {
+            "https://github.com/barrettruth/midnight.nvim",
+            lazy = false,
+            priority = 1000,
+            config = function()
+                -- require("midnight").setup({})
+                vim.cmd([[colorscheme midnight]])
+            end
+	    },
 
         {
             "https://github.com/kyazdani42/nvim-web-devicons",
