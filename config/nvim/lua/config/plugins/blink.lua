@@ -32,7 +32,7 @@ return {
         dependencies = 'http://github.com/rafamadriz/friendly-snippets',
 
         -- use a release tag to download pre-built binaries
-        version = '*',
+        version = 'v1',
         opts = {
             -- 'default' for mappings similar to built-in completion
             -- 'super-tab' for mappings similar to vscode (tab to accept, arrow keys to navigate)
