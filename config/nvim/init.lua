@@ -81,7 +81,7 @@ require("lazy").setup({
             --     -- require("midnight").setup({})
             --     vim.cmd([[colorscheme midnight]])
             -- end
-	    },
+        },
 
         {
             "https://github.com/kyazdani42/nvim-web-devicons",
