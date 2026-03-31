@@ -86,6 +86,7 @@ return {
                 "markdown",
                 "rust",
                 "python",
+                "http",
             }
 
             -- for _, parser in ipairs(parsers) do

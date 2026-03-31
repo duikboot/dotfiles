@@ -84,9 +84,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
         vim.keymap.set("n", "<leader>td", vim.lsp.buf.type_definition, options)
 
         -- Symbol navigation
-        vim.keymap.set("n", "g0", vim.lsp.buf.document_symbol, options)   -- current file
-        vim.keymap.set("n", "gD", vim.lsp.buf.implementation, options)     -- implementations
-        vim.keymap.set("n", "gW", vim.lsp.buf.workspace_symbol, options)  -- project-wide
+        vim.keymap.set("n", "g0", vim.lsp.buf.document_symbol, options)  -- current file
+        vim.keymap.set("n", "gD", vim.lsp.buf.implementation, options)   -- implementations
+        vim.keymap.set("n", "gW", vim.lsp.buf.workspace_symbol, options) -- project-wide
         vim.keymap.set("n", "<leader>gd", vim.lsp.buf.declaration, options)
         vim.keymap.set("n", "<c-]>", vim.lsp.buf.definition, options)
 
@@ -115,6 +115,31 @@ vim.api.nvim_create_autocmd("LspAttach", {
             client.server_capabilities.hoverProvider = false
         end
     end,
+})
+
+-- =============================================================================
+-- Keymaps on attach to LSP client
+-- =============================================================================
+vim.api.nvim_create_autocmd("LspAttach", {
+    callback = function(args)
+        local clients = vim.lsp.get_clients()
+        for _, client in ipairs(clients) do
+            if client:supports_method("textDocument/formatting") then
+                vim.keymap.set("n", "<localleader>r", function()
+                    print(client.name)
+                    vim.lsp.buf.format()
+                    print("Formatted buffer...")
+                end, { buffer = args.buf, desc = "[lsp] format" })
+            end
+            if client:supports_method("textDocument/rangeFormatting") then
+                vim.keymap.set("x", "<Localleader>r", function()
+                    print(client.name)
+                    vim.lsp.buf.format({ bufnr = vim.api.nvim_get_current_buf() })
+                    print("Formatted range...")
+                end, { buffer = args.bufnr, desc = "[lsp] format" })
+            end
+        end
+    end
 })
 
 -- =============================================================================
@@ -207,6 +232,19 @@ return {
                     },
                 },
             },
+        }),
+
+        vim.lsp.config('ruff', { -- Ruff: An extremely fast Python linter
+            settings = {
+                ruff = {
+                    line_length = 90,
+                    select = {
+                        all = true,
+                        skip_gitignore = true,
+                        extend_skip = true,
+                    },
+                },
+            }
         }),
 
         -- Lua LS: Language server for Neovim Lua configuration
