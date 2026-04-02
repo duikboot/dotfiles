@@ -760,7 +760,7 @@ will scroll through windows in the current group."
     (create-background-battery-thread)
     (notify:notify-server-on)
     (run-shell-command "firefox")
-    (run-shell-command "librewolf")
+    ; (run-shell-command "librewolf")
     ; (run-shell-command "slack")
     (run-shell-command "1password")
     ; (run-shell-command "alacritty --title tmux --command mux")
