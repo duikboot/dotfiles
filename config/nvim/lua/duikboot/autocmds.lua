@@ -98,3 +98,13 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
         )
     end,
 })
+
+
+-- Ververs CodeLens automatisch wanneer je een buffer opent of tekst aanpast
+vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "InsertLeave" }, {
+  group = vim.api.nvim_create_augroup("lsp_codelens", { clear = true }),
+  pattern = "*.py",
+  callback = function()
+    vim.lsp.codelens.refresh()
+  end,
+})

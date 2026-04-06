@@ -17,7 +17,7 @@ return {
     config = function()
         require('lualine').setup({
             sections = {
-                lualine_b = { branchname, 'diff',
+                lualine_b = { branchname, 'diff', 'searchcount',
                     {
                         'diagnostics',
                         symbols = { error = 'E:', warn = 'W:', info = 'I:', hint = 'H:' }

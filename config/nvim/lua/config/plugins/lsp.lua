@@ -247,6 +247,17 @@ return {
             }
         }),
 
+        -- Bash Language Server: Language server for Bash
+        vim.lsp.config('bashls', {
+            settings = {
+                bashls = {
+                    format = {
+                        enable = true,
+                    },
+                },
+            },
+        }),
+
         -- Lua LS: Language server for Neovim Lua configuration
         vim.lsp.config('lua_ls', {
             settings = {

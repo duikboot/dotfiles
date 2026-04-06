@@ -35,6 +35,11 @@
 # automatically launch merge tool without displaying a prompt
 [mergetool]
   prompt = false
+
+[difftool "nvim_difftool"]
+  cmd = nvim -c \"packadd nvim.difftool\" -d \"$LOCAL\" \"$REMOTE\"
+[diff]
+  tool = nvim_difftool
 ; [diff]
 ;     tool = meld
 ; [difftool]
