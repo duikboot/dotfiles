@@ -192,8 +192,6 @@ return {
         }
     },
 
-    "https://github.com/mbbill/undotree",
-
     "https://github.com/aaronhallaert/advanced-git-search.nvim",
 
     {
