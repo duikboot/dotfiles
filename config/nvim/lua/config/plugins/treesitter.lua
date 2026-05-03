@@ -127,7 +127,6 @@ return {
     },
 
     "https://github.com/nvim-treesitter/nvim-treesitter-context",
-    "https://github.com/nvim-treesitter/nvim-treesitter-locals",
 
     {
         "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",
