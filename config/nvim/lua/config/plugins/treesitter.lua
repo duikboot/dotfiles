@@ -1,6 +1,6 @@
 return {
     {
-        "nvim-treesitter/nvim-treesitter",
+        "https://github.com/neovim-treesitter/nvim-treesitter",
         branch = "main", -- New rewritten branch
         build = ":TSUpdate",
         lazy = false,
@@ -97,6 +97,7 @@ return {
             end, 1000)
 
             vim.api.nvim_create_autocmd("FileType", {
+                pattern = parsers,
                 callback = function()
                     pcall(vim.treesitter.start)
                 end,
