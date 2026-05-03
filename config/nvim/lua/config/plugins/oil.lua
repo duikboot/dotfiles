@@ -1,5 +1,5 @@
 return {
-    'https://github.com/stevearc/oil.nvim',
+    'https://github.com/barrettruth/canola.nvim',
     config = function()
         require('oil').setup(
             {

@@ -28,14 +28,6 @@ require("duikboot.options")
 
 local lua_init_file = vim.fn.stdpath("config") .. "/lua/duikboot.lua"
 
-if vim.loop.fs_stat(lua_init_file) then
-    vim.keymap.set('n', '<leader>V', function()
-        package.loaded.duikboot = nil
-        print("Reloading " .. lua_init_file .. "...")
-        vim.cmd(":luafile " .. lua_init_file)
-    end)
-end
-
 vim.cmd([[set background=dark]])
 vim.cmd([[colorscheme catppuccin]])
 
