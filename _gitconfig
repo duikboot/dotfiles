@@ -7,8 +7,8 @@
     default = matching
 [core]
     editor = vim
-	excludesfile = /home/arjen/config/dotfiles/_gitignore
-	pager = diff-so-fancy | less --tabs=4 -RFX
+    excludesfile = /home/arjen/config/dotfiles/_gitignore
+    pager = diff-so-fancy | less --tabs=4 -RFX
 [alias]
     root = !pwd
     co = checkout
@@ -22,9 +22,9 @@
 [commit]
     verbose = true
 [pull]
-	rebase = true
+    rebase = true
 [rebase]
-	autoStash = true
+    autoStash = true
 # Add the following to your .gitconfig file.
 # define command which will be used when "nvim" is set as a merge tool
 [mergetool "nvim"]
@@ -51,12 +51,12 @@
 ; [mergetool "meld"]
 ;     cmd = meld "$LOCAL" "$MERGED" "$REMOTE" --output "$MERGED"
 [interactive]
-	diffFilter = diff-so-fancy --patch
+    diffFilter = diff-so-fancy --patch
 [filter "lfs"]
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
-	process = git-lfs filter-process
-	required = true
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
+    process = git-lfs filter-process
+    required = true
 [user]
-	name = Arjen Dijkstra
-	email = arjen@adapta.nl
+    name = Arjen Dijkstra
+    email = arjen@adapta.nl
