@@ -49,29 +49,63 @@ local function easy_motion()
     -- implementation will go here
 end
 
-require("vim._core.ui2").enable {
-  enable = true,
-  msg = { -- Options related to the message module.
-    ---@type 'cmd'|'msg' Default message target, either in the
-    ---cmdline or in a separate ephemeral message window.
-    ---@type string|table<string, 'cmd'|'msg'|'pager'> Default message target
-    ---or table mapping |ui-messages| kinds and triggers to a target.
-    targets = "cmd",
-    cmd = { -- Options related to messages in the cmdline window.
-      height = 0.5, -- Maximum height while expanded for messages beyond 'cmdheight'.
-    },
-    dialog = { -- Options related to dialog window.
-      height = 0.5, -- Maximum height.
-    },
-    msg = { -- Options related to msg window.
-      height = 0.5, -- Maximum height.
-      timeout = 4000, -- Time a message is visible in the message window.
-    },
-    pager = { -- Options related to message window.
-      height = 0.5, -- Maximum height.
-    },
-  },
-}
+local function toggle()
+    local toggles = {
+        ["true"] = "false",
+        ["True"] = "False",
+        ["always"] = "never",
+        ["yes"] = "no",
+        ["1"] = "0",
+        ["on"] = "off",
+        ["&&"] = "||",
+        ["+"] = "-",
+        ["<"] = ">",
+        ["<="] = ">=",
+        ["let"] = "const",
+    }
+
+    local cword = vim.fn.expand("<cword>")
+    local newWord
+    for word, opposite in pairs(toggles) do
+        if cword == word then
+            newWord = opposite
+        end
+        if cword == opposite then
+            newWord = word
+        end
+    end
+    if newWord then
+        local prevCursor = vim.api.nvim_win_get_cursor(0)
+        vim.cmd.normal({ '"_ciw' .. newWord, bang = true })
+        vim.api.nvim_win_set_cursor(0, prevCursor)
+    end
+end
+
+vim.keymap.set("n", "<localleader>t", toggle)
+
+-- require("vim._core.ui2").enable {
+--   enable = true,
+--   msg = { -- Options related to the message module.
+--     ---@type 'cmd'|'msg' Default message target, either in the
+--     ---cmdline or in a separate ephemeral message window.
+--     ---@type string|table<string, 'cmd'|'msg'|'pager'> Default message target
+--     ---or table mapping |ui-messages| kinds and triggers to a target.
+--     targets = "cmd",
+--     cmd = { -- Options related to messages in the cmdline window.
+--       height = 0.5, -- Maximum height while expanded for messages beyond 'cmdheight'.
+--     },
+--     dialog = { -- Options related to dialog window.
+--       height = 0.5, -- Maximum height.
+--     },
+--     msg = { -- Options related to msg window.
+--       height = 0.5, -- Maximum height.
+--       timeout = 4000, -- Time a message is visible in the message window.
+--     },
+--     pager = { -- Options related to message window.
+--       height = 0.5, -- Maximum height.
+--     },
+--   },
+-- }
 
 vim.cmd('packadd nvim.undotree')
 vim.cmd('packadd nvim.difftool')
