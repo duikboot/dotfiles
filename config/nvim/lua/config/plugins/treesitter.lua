@@ -1,12 +1,39 @@
+local installed_parsers = {
+    'bash',
+    'http',
+    'lua',
+    'make',
+    'markdown',
+    'markdown_inline',
+    'python',
+    'rust',
+    'vim',
+    'vimdoc',
+    'c',
+}
+
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = installed_parsers,
+    callback = function()
+        vim.treesitter.start()                                            -- highlighting
+        vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'               -- folds
+        vim.wo.foldmethod = 'expr'
+        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" -- indentation
+    end,
+})
+
 return {
     {
-        'https:github.com/nvim-treesitter/nvim-treesitter',
+        'https://github.com/neovim-treesitter/nvim-treesitter',
         dependencies = { 'neovim-treesitter/treesitter-parser-registry' },
         lazy = false,
         build = ':TSUpdate',
+        config = function()
+            require('nvim-treesitter').install(installed_parsers)
+        end,
     },
     {
-        'https:github.com/andymass/vim-matchup',
+        'https://github.com/andymass/vim-matchup',
         -- init = function()
         --     -- modify your configuration vars here
         --     vim.g.matchup_treesitter_stopline = 500

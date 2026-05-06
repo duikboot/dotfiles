@@ -36,7 +36,12 @@ WINIT_X11_SCALE_FACTOR = "1.0"
 
 [font.normal]
 # # family = "monospace"
-family = "Source Code Pro"
+# family = "Source Code Pro"
+family = "Hasklug Nerd Font Mono Med"
+# family = "Symbols Nerd Font Mono"
+# family-italic = "Cartograph CF Italic"
+# family-bold-italic = "Cartograph CF Italic"
+# family = "Berkley Mono"
 # family = "FiraCode Nerd Font"
 # <<<<<<< Updated upstream
 # # # family = "Hasklug Nerd Font Mono Med"
