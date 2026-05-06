@@ -1,123 +1,24 @@
 return {
     {
-        "https://github.com/neovim-treesitter/nvim-treesitter",
-        branch = "main", -- New rewritten branch
-        build = ":TSUpdate",
+        'https:github.com/nvim-treesitter/nvim-treesitter',
+        dependencies = { 'neovim-treesitter/treesitter-parser-registry' },
         lazy = false,
-        opts = {
-            highlight = {
-                enable = true, -- false will disable the whole extension
-                -- disable = { "c", "rust" },  -- list of language that will be disabled
-            },
-            matchup = {
-                enable = true,
-            },
-            indent = {
-                enable = true,
-                disable = { "python" },
-            },
-            incremental_selection = {
-                enable = true,
-                -- keymaps = {
-                --     init_selection = "<localleaderv>", -- maps in normal mode to init the node/scope selection
-                --     node_incremental = "+", -- increment to the upper named parent
-                --     node_decremental = "-", -- decrement to the previous node
-                --     scope_incremental = "-", -- increment to the upper scope (as defined in locals.scm)
-                -- },
-            },
-            select = {
-                enable = true,
-                lookahead = true,
-                keymaps = {
-                    -- You can use the capture groups defined in textobjects.scm
-                    ["af"] = "@function.outer",
-                    ["if"] = "@function.inner",
-                    ["ac"] = "@class.outer",
-                    ["ic"] = "@class.inner",
-                    ["ai"] = "@conditional.outer",
-                    ["ii"] = "@conditional.inner",
-                    --   ["af"] = "@function.outer",
-                    --   ["if"] = "@function.inner",
-
-                    --   ["ac"] = "@conditional.outer",
-                    --   ["ic"] = "@conditional.inner",
-
-                    --   ["aa"] = "@parameter.outer",
-                    --   ["ia"] = "@parameter.inner",
-                },
-            },
-            textobjects = {
-                move = {
-                    enable = true,
-                    set_jumps = true,
-
-                    goto_next_start = {
-                        ["]p"] = "@parameter.inner",
-                        ["]m"] = "@function.outer",
-                        ["]c"] = "@class.outer",
-                    },
-                    goto_next_end = {
-                        ["]M"] = "@function.outer",
-                        ["]["] = "@class.outer",
-                    },
-                    goto_previous_start = {
-                        ["[p"] = "@parameter.inner",
-                        ["[m"] = "@function.outer",
-                        ["[c"] = "@class.outer",
-                    },
-                    goto_previous_end = {
-                        ["[M"] = "@function.outer",
-                        ["[]"] = "@class.outer",
-                    },
-                },
-            },
-            refactor = {
-                highlight_definitions = { enable = true },
-                -- highlight_current_scope = { enable = true },
-            },
-        },
-        config = function()
-            local ts = require("nvim-treesitter")
-            local parsers = {
-                "lua",
-                "vim",
-                "vimdoc",
-                "bash",
-                "markdown",
-                "rust",
-                "python",
-                "http",
-            }
-
-            -- for _, parser in ipairs(parsers) do
-            --     pcall(ts.install, parser)
-            -- end
-            vim.defer_fn(function()
-                require('nvim-treesitter').install(parsers)
-            end, 1000)
-
-            vim.api.nvim_create_autocmd("FileType", {
-                pattern = parsers,
-                callback = function()
-                    pcall(vim.treesitter.start)
-                end,
-            })
-        end,
+        build = ':TSUpdate',
     },
     {
-        'andymass/vim-matchup',
-        init = function()
-            -- modify your configuration vars here
-            vim.g.matchup_treesitter_stopline = 500
-
-            -- or call the setup function provided as a helper. It defines the
-            -- configuration vars for you
-            require('match-up').setup({
-                treesitter = {
-                    stopline = 500
-                }
-            })
-        end,
+        'https:github.com/andymass/vim-matchup',
+        -- init = function()
+        --     -- modify your configuration vars here
+        --     vim.g.matchup_treesitter_stopline = 500
+        --
+        --     -- or call the setup function provided as a helper. It defines the
+        --     -- configuration vars for you
+        --     require('match-up').setup({
+        --         treesitter = {
+        --             stopline = 500
+        --         }
+        --     })
+        -- end,
         -- or use the `opts` mechanism built into `lazy.nvim`. It calls
         -- `require('match-up').setup` under the hood
         opts = {
@@ -172,14 +73,17 @@ return {
                     -- and should return true of false
                     include_surrounding_whitespace = false,
                 },
+                move = {
+                    set_jumps = true, -- whether to set jumps in the jumplist
+                }
             }
 
             -- keymaps
             -- You can use the capture groups defined in `textobjects.scm`
-            vim.keymap.set({ "x", "o" }, "am", function()
+            vim.keymap.set({ "x", "o" }, "af", function()
                 require "nvim-treesitter-textobjects.select".select_textobject("@function.outer", "textobjects")
             end)
-            vim.keymap.set({ "x", "o" }, "im", function()
+            vim.keymap.set({ "x", "o" }, "if", function()
                 require "nvim-treesitter-textobjects.select".select_textobject("@function.inner", "textobjects")
             end)
             vim.keymap.set({ "x", "o" }, "ac", function()
@@ -191,32 +95,67 @@ return {
             -- You can also use captures from other query groups like `locals.scm`
             vim.keymap.set({ "x", "o" }, "as", function()
                 require "nvim-treesitter-textobjects.select".select_textobject("@local.scope", "locals")
+            end) -- put your config here
+            vim.keymap.set({ "x", "o" }, "ii", function()
+                require "nvim-treesitter-textobjects.select".select_textobject("@conditional.inner", "textobjects")
             end)
-
-            -- Movement
+            vim.keymap.set({ "x", "o" }, "ai", function()
+                require "nvim-treesitter-textobjects.select".select_textobject("@conditional.outer", "textobjects")
+            end)
             vim.keymap.set({ "n", "x", "o" }, "]m", function()
                 require("nvim-treesitter-textobjects.move").goto_next_start("@function.outer", "textobjects")
-            end)
-            vim.keymap.set({ "n", "x", "o" }, "[m", function()
-                require("nvim-treesitter-textobjects.move").goto_previous_start("@function.outer", "textobjects")
             end)
             vim.keymap.set({ "n", "x", "o" }, "]]", function()
                 require("nvim-treesitter-textobjects.move").goto_next_start("@class.outer", "textobjects")
             end)
+            -- You can also pass a list to group multiple queries.
+            vim.keymap.set({ "n", "x", "o" }, "]o", function()
+                require("nvim-treesitter-textobjects.move").goto_next_start({ "@loop.inner", "@loop.outer" },
+                    "textobjects")
+            end)
+            -- You can also use captures from other query groups like `locals.scm` or `folds.scm`
+            vim.keymap.set({ "n", "x", "o" }, "]s", function()
+                require("nvim-treesitter-textobjects.move").goto_next_start("@local.scope", "locals")
+            end)
+            vim.keymap.set({ "n", "x", "o" }, "]z", function()
+                require("nvim-treesitter-textobjects.move").goto_next_start("@fold", "folds")
+            end)
+
+            vim.keymap.set({ "n", "x", "o" }, "]M", function()
+                require("nvim-treesitter-textobjects.move").goto_next_end("@function.outer", "textobjects")
+            end)
+            vim.keymap.set({ "n", "x", "o" }, "][", function()
+                require("nvim-treesitter-textobjects.move").goto_next_end("@class.outer", "textobjects")
+            end)
+
+            vim.keymap.set({ "n", "x", "o" }, "[m", function()
+                require("nvim-treesitter-textobjects.move").goto_previous_start("@function.outer", "textobjects")
+            end)
             vim.keymap.set({ "n", "x", "o" }, "[[", function()
                 require("nvim-treesitter-textobjects.move").goto_previous_start("@class.outer", "textobjects")
             end)
-            -- put your config here
+
+            vim.keymap.set({ "n", "x", "o" }, "[M", function()
+                require("nvim-treesitter-textobjects.move").goto_previous_end("@function.outer", "textobjects")
+            end)
+            vim.keymap.set({ "n", "x", "o" }, "[]", function()
+                require("nvim-treesitter-textobjects.move").goto_previous_end("@class.outer", "textobjects")
+            end)
+
+            -- Go to either the start or the end, whichever is closer.
+            -- Use if you want more granular movements
+            vim.keymap.set({ "n", "x", "o" }, "]d", function()
+                require("nvim-treesitter-textobjects.move").goto_next("@conditional.outer", "textobjects")
+            end)
+            vim.keymap.set({ "n", "x", "o" }, "[d", function()
+                require("nvim-treesitter-textobjects.move").goto_previous("@conditional.outer", "textobjects")
+            end)
         end,
     },
-    {
-        'https://github.com/MeanderingProgrammer/treesitter-modules.nvim',
-        dependencies = { 'nvim-treesitter/nvim-treesitter' },
-        opts = {
-            fold = { enable = true },
-            highlight = { enable = true },
-            indent = { enable = true },
-            incremental_selection = { enable = true },
-        },
-    }
 }
+--                    ["af"] = "@function.outer",
+--                    ["if"] = "@function.inner",
+--                    ["ac"] = "@class.outer",
+--                    ["ic"] = "@class.inner",
+--                    ["ai"] = "@conditional.outer",
+--                    ["ii"] = "@conditional.inner",
