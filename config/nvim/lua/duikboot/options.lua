@@ -126,7 +126,7 @@ option.messagesopt = "hit-enter,history:500,wait:1000"
 -- =============================================================================
 -- Diff
 -- =============================================================================
-vim.opt.diffopt = "internal,filler,closeoff,indent-heuristic,linematch:60,algorithm:histogram"
+vim.opt.diffopt = "vertical,internal,filler,closeoff,indent-heuristic,linematch:60,algorithm:histogram"
 
 -- =============================================================================
 -- List Characters (hidden chars)
