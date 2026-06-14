@@ -55,7 +55,9 @@ return {
         }
     },
 
-    "https://github.com/nvim-treesitter/nvim-treesitter-context",
+    { "https://github.com/nvim-treesitter/nvim-treesitter-context",
+        -- opts = { multiwindow = true, line_numbers = false, multiline_threshold = 2 },
+    },
 
     {
         "https://github.com/nvim-treesitter/nvim-treesitter-textobjects",

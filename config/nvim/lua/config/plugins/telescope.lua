@@ -60,6 +60,7 @@ return {
                     },
                     find_files = {
                         hidden = true,
+                        file_ignore_patterns = { ".git/" },
                     },
                     grep_string = { "rg", "--files", "--hidden", "--glob", "!**/.git/*" },
                 },
