@@ -115,3 +115,18 @@ vim.cmd('packadd nvim.difftool')
 --     easy_motion,
 --     { desc = 'Jump to 2 characters' }
 -- )
+
+--
+-- local function ripgrep(search)
+--   local result = vim.fn.systemlist("rg --vimgrep " .. search)
+--   vim.fn.setqflist({}, "r", {
+--     title = "Results",
+--     lines = result
+--   })
+--   vim.cmd("copen")
+-- end
+--
+-- vim.api.nvim_create_user_command("Bb", function(args)
+--   ripgrep(args.args)
+--   end,
+--   { nargs = 1 })
