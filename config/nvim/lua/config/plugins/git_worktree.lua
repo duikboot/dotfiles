@@ -1,4 +1,3 @@
-
 return {
     'polarmutex/git-worktree.nvim',
     version = '^2',
@@ -10,7 +9,7 @@ return {
                 require("telescope").extensions.git_worktree.git_worktree()
             end,
             desc = "Git Worktree",
-        }
+        },
     },
     config = function()
         vim.g.git_worktree = {

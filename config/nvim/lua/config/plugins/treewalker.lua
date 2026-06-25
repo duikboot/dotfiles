@@ -1,5 +1,5 @@
 return {
-    "aaronik/treewalker.nvim",
+    "https://github.com/aaronik/treewalker.nvim",
     enabled = true,
     opts = {
         highlight = true -- default is false
