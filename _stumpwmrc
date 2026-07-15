@@ -189,6 +189,12 @@
 (defvar *xterm-font-pt* 12
   "The font size to call xterm with.")
 
+;; Function to restart picom
+(defcommand restart-picom () ()
+  "Herstart de picom compositor"
+  (run-shell-command "pkill picom; picom --config ~/.config/picom/picom.conf -b")
+  (message "Picom restarted"))
+
 (defcommand xterm (&optional additional-argstr) ()
   "Call xterm with a couple of settings arguments."
   (run-shell-command
@@ -638,7 +644,8 @@
 (define-frame-preference "browser"
   ;; frame raise lock (lock AND raise == jumpto)
   (0 nil   t :title "Firefox")
-  (0 nil   t :title "librewolf"))
+  (0 nil   t :title "librewolf")
+  (0 nil   t :title "Chromium"))
 
 (define-frame-preference "code"
   ;; frame raise lock (lock AND raise == jumpto)
@@ -763,6 +770,7 @@ will scroll through windows in the current group."
     ; (run-shell-command "librewolf")
     ; (run-shell-command "slack")
     (run-shell-command "1password")
+    (run-shell-command "picom -b")
     ; (run-shell-command "alacritty --title tmux --command mux")
     (run-shell-command "alacritty --title tmux --command mux")))
 

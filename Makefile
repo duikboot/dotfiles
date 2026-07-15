@@ -91,9 +91,15 @@ nvim-sessions-dir:
 .PHONY: nvim
 nvim: nvim-ls vim-venv ctags rm-treesitter-tmp-make nvim-sessions-dir
 
-.PHONY: alactitty
+.PHONY: alacritty
 alacritty:
-	@echo symlink alaccritty
+	@echo symlink alacritty
+	-rm ${HOME_DIR}/.config/$@
+	ln -s ${PWD}/config/$@ ${HOME_DIR}/.config/$@
+
+.PHONY: picom
+picom:
+	@echo symlink picom
 	-rm ${HOME_DIR}/.config/$@
 	ln -s ${PWD}/config/$@ ${HOME_DIR}/.config/$@
 
