@@ -118,7 +118,6 @@ require("lazy").setup({
         -- SECTION: Navigation
         -- =============================================================================
 
-        "https://github.com/pechorin/any-jump.vim",
         "https://github.com/christoomey/vim-tmux-navigator",
 
         -- { 'https://codeberg.org/esensar/nvim-dev-container',

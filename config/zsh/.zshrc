@@ -1,5 +1,6 @@
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
+export TERM=xterm-256color
 
 export FZF_COMPLETION_OPTS='--tiebreak=begin,length'
 
