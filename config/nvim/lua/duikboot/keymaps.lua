@@ -40,7 +40,7 @@ vim.keymap.set("t", "<C-l>", "<C-\\><C-n><C-w>l")
 -- =============================================================================
 -- Buffer Management
 -- =============================================================================
-vim.keymap.set("n", "<leader>e", ":edit<cr>")
+vim.keymap.set("n", "<leader>e", ":edit!<cr>")
 vim.keymap.set("n", "<c-e>", ":Explore %:p:h<cr>")
 vim.keymap.set("n", "<leader>bq", ":bp <BAR> bd #<CR>")
 vim.keymap.set("n", "<leader>bd", ":bd<CR>")
