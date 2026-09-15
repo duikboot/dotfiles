@@ -27,7 +27,7 @@
 
 (defparameter *stumptray-apps*
   '(
-    "pasystray"
+    "volumeicon"
     "numlockx"
     "nm-applet --sm-disable"
     "blueman-applet"))
@@ -728,6 +728,18 @@ will scroll through windows in the current group."
                 (run-commands "gprev"))))))
 
 (add-hook *mode-line-click-hook* 'mode-line-scroll-through-windows)
+
+(defun my-root-click-handler (screen button x y)
+  "Custom function for root window clicks"
+  (cond
+   ;; Button 4 is usually scroll up
+   ((= button 4) (next))
+   ;; Button 5 is usually scroll down
+   ((= button 5) (prev))
+   ;; Button 1 is left click
+   ((= button 1) (message "Clicked at ~a, ~a" x y))))
+
+(add-hook *root-click-hook* 'my-root-click-handler)
 
 (defvar *screen-layout-directory* "~/.screenlayout/")
 
