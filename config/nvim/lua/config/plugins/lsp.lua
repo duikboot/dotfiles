@@ -132,7 +132,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
                 end, { buffer = args.buf, desc = "[lsp] format" })
             end
             if client:supports_method("textDocument/rangeFormatting") then
-                vim.keymap.set("x", "<Localleader>r", function()
+                vim.keymap.set("x", "<localleader>r", function()
                     print(client.name)
                     vim.lsp.buf.format({ bufnr = vim.api.nvim_get_current_buf() })
                     print("Formatted range...")
