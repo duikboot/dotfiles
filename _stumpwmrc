@@ -189,6 +189,8 @@
 (defvar *xterm-font-pt* 12
   "The font size to call xterm with.")
 
+(stumpwm:set-font "-*-terminus-medium-r-normal-*-16-*-*-*-*-*-*-*")
+
 ;; Function to restart picom
 (defcommand restart-picom () ()
   "Herstart de picom compositor"
@@ -655,7 +657,7 @@
 (define-frame-preference "documentation"
   ;; frame raise lock (lock AND raise == jumpto)
   (0 nil   t :title "calibre")
-  (0 nil   t :title "1password"))
+  (0 nil   t :title "1Password"))
 
 (define-frame-preference "media"
   ;; frame raise lock (lock AND raise == jumpto)
@@ -783,6 +785,8 @@ will scroll through windows in the current group."
     ; (run-shell-command "slack")
     (run-shell-command "1password")
     (run-shell-command "picom -b")
+    (run-shell-command "slack")
+    (run-shell-command "lxpolkit")
     ; (run-shell-command "alacritty --title tmux --command mux")
     (run-shell-command "alacritty --title tmux --command mux")))
 

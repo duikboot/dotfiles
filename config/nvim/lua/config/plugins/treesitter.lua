@@ -24,7 +24,7 @@ vim.api.nvim_create_autocmd('FileType', {
 
 return {
     {
-        'https://github.com/neovim-treesitter/nvim-treesitter',
+        'https://github.com/nvim-treesitter/nvim-treesitter',
         dependencies = { 'neovim-treesitter/treesitter-parser-registry' },
         lazy = false,
         build = ':TSUpdate',
