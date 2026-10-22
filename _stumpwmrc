@@ -532,6 +532,7 @@
 
 (make-web-jump "google" "firefox --new-tab https://www.google.nl/search?q=")
 (make-web-jump "g" "firefox --new-tab https://www.google.nl/search?q=")
+(make-web-jump "maps" "firefox --new-tab https://www.google.com/maps/search/")
 (make-web-jump "translate" "firefox --new-tab https://translate.google.com/?q=")
 
 (make-web-jump "github" "firefox --new-tab https://github.com/search?q=")
